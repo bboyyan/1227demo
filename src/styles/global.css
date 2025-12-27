@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-heading: "Playfair Display", serif;
+  --font-body: "Cormorant Garamond", serif;
+  --font-ui: ui-sans-serif, system-ui, sans-serif;
+
+  /* Colors from PRD */
+  --color-bg-outer: #F2F0EB;
+  --color-bg-inner: #FAFAFA;
+  
+  --animate-fade-in: fade-in 0.5s ease-out;
+  --animate-slide-up: slide-up 0.8s ease-out;
+  --animate-pulse-slow: pulse-slow 4s infinite;
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  
+  @keyframes slide-up {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulse-slow {
+    0%, 100% { opacity: 1; mask-position: center; } /* Simplified pulse */
+    50% { opacity: 0.8; }
+  }
+}
+
+/* Global Styles */
+body {
+  font-family: var(--font-ui);
+  background-color: var(--color-bg-outer);
+  color: #171717;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+}
+
+p, .long-text {
+  font-family: var(--font-body);
+}
+
+.font-heading { font-family: var(--font-heading); }
+.font-body { font-family: var(--font-body); }
+.font-ui { font-family: var(--font-ui); }

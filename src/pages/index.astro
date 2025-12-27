@@ -1,0 +1,53 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/layout/Navbar";
+import Hero from "../components/home/Hero";
+import Philosophy from "../components/home/Philosophy";
+import Treatments from "../components/home/Treatments";
+import Stats from "../components/home/Stats";
+import CTA from "../components/home/CTA";
+import Footer from "../components/layout/Footer";
+import { Calendar } from "lucide-react";
+
+const title = "LUMIÈRE SPA | 頂級美胸按摩";
+---
+
+<Layout title={title}>
+	<!-- Navbar (Client Load for interactivity) -->
+	<Navbar client:load />
+
+	<!-- Hero Section -->
+	<Hero client:load />
+
+	<!-- Main Content Area -->
+	<div
+		class="bg-[#FAFAFA] relative pt-20 md:pt-32 pb-20 px-6 md:px-16 overflow-hidden"
+	>
+		<!-- Background Typography -->
+		<div
+			class="absolute top-20 right-0 text-[100px] md:text-[200px] leading-none font-heading text-neutral-100 opacity-60 pointer-events-none select-none z-0"
+		>
+			Luxe
+		</div>
+
+		<div class="container mx-auto relative z-10">
+			<Philosophy client:visible />
+			<Treatments client:visible />
+			<Stats client:visible />
+			<CTA />
+		</div>
+	</div>
+
+	<!-- Footer -->
+	<Footer />
+
+	<!-- Mobile Floating Action Button (Sticky Bottom) -->
+	<div class="md:hidden fixed bottom-6 left-6 right-6 z-50">
+		<button
+			class="w-full bg-rose-400 text-white py-4 rounded-full shadow-xl font-bold tracking-widest uppercase text-sm flex items-center justify-center gap-2 cursor-pointer transition-transform active:scale-95"
+		>
+			<Calendar size={18} />
+			Book Appointment
+		</button>
+	</div>
+</Layout>
